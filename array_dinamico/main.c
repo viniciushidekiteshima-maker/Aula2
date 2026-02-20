@@ -1,0 +1,22 @@
+#include <stdio.h>
+#include "array_dinamico.h"
+
+/**
+ * @brief Demonstrates dynamic array usage by adding 100 elements
+ * 
+ * This example shows how the dynamic array automatically grows.
+ * Starting with capacity 10, it will resize at: 10, 20, 40, 80, ...
+ * Watch how the array handles growth transparently - the user doesn't
+ * need to worry about capacity management.
+ */
+int main(void) {
+  ArrayDinamico* array = array_dinamico_create();
+  for (int i = 0; i < 100; i++) {
+    array_dinamico_add(array, i);
+  }
+  printf("size = %d\n", array_dinamico_size(array));
+  printf("capacity = %d\n", array_dinamico_capacity(array));
+  array_dinamico_print(array);
+  array_dinamico_destroy(array);
+  return 0;
+}
